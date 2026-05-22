@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kigali Population Heatmap</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+        }
+        #map { 
+            width: 100%; 
+            height: 100vh; 
+        }
+        .map-title {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%); /* centers the title horizontally */
+            z-index: 1000;
+
+            background: rgba(255,255,255,0.8);
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #888;
+        }
+    </style>
+</head>
+<body>
+
+    <h3 class="map-title">kigali according 22 census Population Density Heatmap by Girbert</h3>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://leaflet.github.io/Leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <script>
+        // 1. Center the map over Kigali Province
+        var map = L.map('map').setView([-1.95, 30.09], 11.5);
+
+        // 2. Add Light Gray Basemap
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // 3. Sector Point Matrix Array [latitude, longitude, intensity]
+        var populationDensityPoints = [
+            [-1.9392, 30.0558, 4800], // Kimironko
+            [-1.9482, 30.0921, 3900], // Remera
+            [-1.9614, 30.0348, 5200], // Nyakabanda
+            [-1.9528, 30.0612, 4100], // Muhima
+            [-1.9321, 30.0695, 2600], // Kacyiru
+            [-1.9712, 30.1011, 3100], // Kigarama
+            [-1.9125, 30.0714, 1200], // Gisozi
+            [-1.9832, 30.0423, 4400], // Gikondo
+            [-1.9551, 30.0104, 3500], // Kimisagara
+            [-1.9411, 30.0195, 4900], // Rwezamenyo
+            [-1.9602, 30.0122, 5100], // Nyamirambo
+            [-1.8845, 30.0822, 650],  // Nduba
+            [-1.9012, 30.0115, 800],  // Jali
+            [-1.9304, 29.9721, 950],  // Kanyinya
+            [-2.0211, 30.0892, 750],  // Masaka
+            [-1.9688, 30.1415, 1400], // Kanombe
+            [-1.9521, 30.1112, 2900], // Niboye
+            [-1.9601, 30.0705, 3300]  // Kicukiro
+        ];
+
+        // 4. Configure and Render Heat Layer
+        var heatLayer = L.heatLayer(populationDensityPoints, {
+            radius: 40,
+            blur: 25,
+            maxZoom: 13,
+            minOpacity: 0.6,
+            gradient: {
+                0.2: '#00ced1',
+                0.5: '#2ed573',
+                0.8: '#ffa500',
+                1.0: '#ff4757'
+            }
+        }).addTo(map);
+    </script>
+</body>
+</html>
